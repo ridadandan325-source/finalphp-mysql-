@@ -1,0 +1,43 @@
+# ملفات PHP المؤقتة
+*.log
+*.cache
+*.tmp
+
+# ملفات IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ملفات XAMPP/WAMP
+php.ini
+httpd.conf
+
+# ملفات قاعدة البيانات (لا نرفعها)
+*.sql.bak
+*.sql.backup
+
+# ملفات الصور المؤقتة
+public/assets/images/products/temp/
+public/assets/images/temp/
+
+# ملفات Composer (إذا كان موجود)
+vendor/
+composer.lock
+
+# ملفات Node (إذا كان موجود)
+node_modules/
+package-lock.json
+yarn.lock
+
+# ملفات البيئة
+.env
+.env.local
+config.local.php
+

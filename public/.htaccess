@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Get the base path dynamically
+RewriteCond %{REQUEST_URI}::$1 ^(.*?)(.*)::\2$
+RewriteRule ^(.*)$ - [E=BASE:%1]
+
+# Allow direct access to files
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Pretty URLs
+RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
+RewriteRule ^category/([a-z0-9-]+)/?$ category.php?slug=$1 [L,QSA]
+
+# Default to index.php if file doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
